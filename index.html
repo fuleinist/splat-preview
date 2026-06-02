@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splat Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="4"/>
+          <line x1="12" y1="2" x2="12" y2="6"/>
+          <line x1="12" y1="18" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="6" y2="12"/>
+          <line x1="18" y1="12" x2="22" y2="12"/>
+        </svg>
+        <span>Splat Preview</span>
+      </div>
+      <div class="actions">
+        <button id="btn-open" class="btn-ghost" title="Open file (O)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Open File
+        </button>
+        <button id="btn-export" class="btn-ghost" title="Export">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export
+        </button>
+      </div>
+    </header>
+
+    <aside id="panel">
+      <div class="panel-section" id="section-camera">
+        <div class="section-header" data-section="camera">
+          <span>Camera</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body">
+          <div class="control-row">
+            <label>FOV</label>
+            <div class="slider-group">
+              <input type="range" id="fov" min="20" max="120" value="50" step="1">
+              <span class="value-display" id="fov-val">50</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label>Auto-Rotate</label>
+            <label class="toggle">
+              <input type="checkbox" id="auto-rotate">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="control-row" id="rotate-speed-row" style="display:none">
+            <label>Rotate Speed</label>
+            <div class="slider-group">
+              <input type="range" id="rotate-speed" min="0.1" max="3" value="1" step="0.1">
+              <span class="value-display" id="rotate-speed-val">1.0</span>
+            </div>
+          </div>
+          <button id="btn-reset-view" class="btn-panel">Reset View</button>
+        </div>
+      </div>
+
+      <div class="panel-section" id="section-render">
+        <div class="section-header" data-section="render">
+          <span>Rendering</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body">
+          <div class="control-row">
+            <label>Point Size</label>
+            <div class="slider-group">
+              <input type="range" id="point-size" min="0.1" max="3" value="1" step="0.05">
+              <span class="value-display" id="point-size-val">1.0</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label>Opacity</label>
+            <div class="slider-group">
+              <input type="range" id="opacity" min="0" max="1" value="1" step="0.05">
+              <span class="value-display" id="opacity-val">1.0</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label>Background</label>
+            <input type="color" id="bg-color" value="#0d0d12">
+          </div>
+          <div class="control-row">
+            <label>Ambient Light</label>
+            <div class="slider-group">
+              <input type="range" id="ambient-light" min="0" max="2" value="0.5" step="0.05">
+              <span class="value-display" id="ambient-light-val">0.50</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label>Show Grid</label>
+            <label class="toggle">
+              <input type="checkbox" id="show-grid">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section" id="section-stats">
+        <div class="section-header" data-section="stats">
+          <span>Statistics</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body">
+          <div class="stat-row">
+            <span class="stat-label">Points</span>
+            <span class="stat-value" id="stat-points">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">File Size</span>
+            <span class="stat-value" id="stat-file-size">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">FPS</span>
+            <span class="stat-value" id="stat-fps">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Draw Calls</span>
+            <span class="stat-value" id="stat-drawcalls">—</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="viewport">
+      <canvas id="canvas"></canvas>
+      <div id="loading-overlay" class="hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+      <div id="drop-overlay" class="hidden">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <p>Drop .ply or .splat file here</p>
+      </div>
+    </main>
+
+    <footer id="statusbar">
+      <span id="status-fps">FPS: —</span>
+      <span id="status-points">Points: —</span>
+      <span id="status-mode">Mode: —</span>
+    </footer>
+  </div>
+
+  <div id="export-menu" class="dropdown-menu hidden">
+    <button data-export="png">Screenshot (PNG)</button>
+    <button data-export="gltf">Export GLTF</button>
+    <button data-export="json">Positions JSON</button>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <input type="file" id="file-input" accept=".ply,.splat,.ply" hidden>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
