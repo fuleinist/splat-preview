@@ -56,9 +56,10 @@ export function parseSplay(arrayBuffer: ArrayBuffer): SplayData {
   const vertices: SplatVertex[] = [];
 
   // Base vertex is: 11 floats (x,y,z, r,g,b,a, scale_x,y,z, rot_0..3) = 44 bytes
-  // SH adds: 12 * sh_degree^2 floats
+  // SH adds: 3 RGB channels * (sh_degree+1)^2 basis functions per channel
+  // (matches 3DGS spec; equals 12 floats at shDegree=1)
   const baseVertexSize = 11 * 4; // 44 bytes
-  const shSize = hasSH ? 12 * shDegree * shDegree * 4 : 0;
+  const shSize = hasSH ? 3 * (shDegree + 1) * (shDegree + 1) * 4 : 0;
   const totalVertexSize = baseVertexSize + shSize;
 
   let offset = 26; // After header (6 magic + 4 version + 4 numVerts + 4 vertexSize + 4 hasSH + 4 shDegree)
